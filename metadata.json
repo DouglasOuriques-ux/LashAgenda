@@ -1,0 +1,6 @@
+{
+  "name": "LashAgenda",
+  "description": "Aplicativo de agenda inteligente, link de agendamento, anamnese de cílios e gestão financeira para Lash Designers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

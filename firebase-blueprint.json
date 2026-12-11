@@ -1,0 +1,187 @@
+{
+  "entities": {
+    "StudioProfile": {
+      "title": "StudioProfile",
+      "description": "Perfil profissional da Lash Designer, configurações da vitrine/link online e meta financeira.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "UID da usuária autenticada." },
+        "studioName": { "type": "string", "description": "Nome do estúdio de cílios." },
+        "designerName": { "type": "string", "description": "Nome da profissional Lash Designer." },
+        "bookingSlug": { "type": "string", "description": "Slug do link de agendamento online 24/7." },
+        "bio": { "type": "string", "description": "Descrição de apresentação da vitrine." },
+        "city": { "type": "string", "description": "Cidade e bairro do atendimento." },
+        "whatsappNumber": { "type": "string", "description": "Número WhatsApp para lembretes e contato." },
+        "instagramHandle": { "type": "string", "description": "Usuário do Instagram." },
+        "monthlyGoalCents": { "type": "integer", "description": "Meta de faturamento mensal em centavos." },
+        "depositPercent": { "type": "integer", "description": "Percentual de sinal anti-falta (0 a 100)." },
+        "cancellationHours": { "type": "integer", "description": "Antecedência mínima para reagendamento em horas." },
+        "autoConfirmOnline": { "type": "boolean", "description": "Se agendamentos pelo link confirmam automaticamente." },
+        "workHoursSummary": { "type": "string", "description": "Resumo de horário de funcionamento." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp de criação." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "ServerTimestamp de atualização." }
+      },
+      "required": ["userId", "studioName", "designerName", "bookingSlug", "monthlyGoalCents", "depositPercent", "cancellationHours", "autoConfirmOnline", "createdAt", "updatedAt"]
+    },
+    "LashService": {
+      "title": "LashService",
+      "description": "Serviço do catálogo de cílios com duração, preço e ciclo de manutenção.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string", "enum": ["APLICACAO", "MANUTENCAO", "LIFTING", "REMOCAO", "COMBO"] },
+        "description": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "priceCents": { "type": "integer" },
+        "maintenanceDays": { "type": "integer" },
+        "depositRequired": { "type": "boolean" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "durationMinutes", "priceCents", "maintenanceDays", "depositRequired", "active", "createdAt", "updatedAt"]
+    },
+    "LashClient": {
+      "title": "LashClient",
+      "description": "Cadastro da cliente com ficha de anamnese, lash mapping e fidelidade.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string" },
+        "birthDate": { "type": "string" },
+        "eyeShape": { "type": "string" },
+        "mappingStyle": { "type": "string" },
+        "curvature": { "type": "string" },
+        "thickness": { "type": "string" },
+        "sizesPattern": { "type": "string" },
+        "adhesiveUsed": { "type": "string" },
+        "allergyNotes": { "type": "string" },
+        "anamnesisSigned": { "type": "boolean" },
+        "loyaltyStamps": { "type": "integer" },
+        "lastVisitEpochMs": { "type": "integer" },
+        "nextMaintenanceEpochMs": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "anamnesisSigned", "loyaltyStamps", "lastVisitEpochMs", "nextMaintenanceEpochMs", "createdAt", "updatedAt"]
+    },
+    "LashAppointment": {
+      "title": "LashAppointment",
+      "description": "Agendamento na agenda da Lash Designer com status, sinal e lembrete.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientPhone": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "serviceName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "startTime": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "priceCents": { "type": "integer" },
+        "depositCents": { "type": "integer" },
+        "depositPaid": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["PENDENTE", "CONFIRMADO", "CONCLUIDO", "FALTOU", "CANCELADO"] },
+        "source": { "type": "string", "enum": ["MANUAL", "LINK_ONLINE"] },
+        "mappingSnapshot": { "type": "string" },
+        "notes": { "type": "string" },
+        "reminderSent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "clientName", "serviceName", "dateKey", "startTime", "durationMinutes", "priceCents", "depositCents", "depositPaid", "status", "source", "reminderSent", "createdAt", "updatedAt"]
+    },
+    "FinanceTransaction": {
+      "title": "FinanceTransaction",
+      "description": "Lançamento financeiro de receita ou despesa do estúdio.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["RECEITA", "DESPESA"] },
+        "category": { "type": "string" },
+        "paymentMethod": { "type": "string" },
+        "amountCents": { "type": "integer" },
+        "dateKey": { "type": "string" },
+        "appointmentId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "type", "category", "paymentMethod", "amountCents", "dateKey", "createdAt", "updatedAt"]
+    },
+    "SupplyItem": {
+      "title": "SupplyItem",
+      "description": "Controle de estoque de materiais e insumos de extensão de cílios.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "brand": { "type": "string" },
+        "category": { "type": "string" },
+        "quantity": { "type": "integer" },
+        "minQuantity": { "type": "integer" },
+        "unitLabel": { "type": "string" },
+        "openedDateKey": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "category", "quantity", "minQuantity", "unitLabel", "createdAt", "updatedAt"]
+    },
+    "LashMappingRecord": {
+      "title": "LashMappingRecord",
+      "description": "Registro histórico e técnico de Lash Mapping de uma cliente por atendimento.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "clientId": { "type": "string" },
+        "clientName": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "technique": { "type": "string" },
+        "mappingStyle": { "type": "string" },
+        "curvature": { "type": "string" },
+        "thickness": { "type": "string" },
+        "sectorSizes": { "type": "string" },
+        "spikesPattern": { "type": "string" },
+        "adhesiveUsed": { "type": "string" },
+        "retentionRating": { "type": "integer" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "clientId", "clientName", "dateKey", "technique", "mappingStyle", "curvature", "thickness", "sectorSizes", "retentionRating", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudioProfile" },
+      "description": "Perfil privado do estúdio da Lash Designer."
+    },
+    "/users/{userId}/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/LashService" },
+      "description": "Catálogo de procedimentos de cílios do estúdio."
+    },
+    "/users/{userId}/clients/{clientId}": {
+      "schema": { "$ref": "#/entities/LashClient" },
+      "description": "Clientes, anamnese e lash mapping do estúdio."
+    },
+    "/users/{userId}/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/LashAppointment" },
+      "description": "Agenda de atendimentos do estúdio."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FinanceTransaction" },
+      "description": "Fluxo de caixa (receitas e despesas) do estúdio."
+    },
+    "/users/{userId}/supplies/{supplyId}": {
+      "schema": { "$ref": "#/entities/SupplyItem" },
+      "description": "Estoque de insumos e adesivos do estúdio."
+    },
+    "/users/{userId}/mappings/{mappingId}": {
+      "schema": { "$ref": "#/entities/LashMappingRecord" },
+      "description": "Histórico técnico de Lash Mapping por cliente."
+    }
+  }
+}

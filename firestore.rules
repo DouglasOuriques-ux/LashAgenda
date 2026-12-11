@@ -1,0 +1,113 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId} {
+      allow get, list, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'studioName', 'designerName', 'bookingSlug', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'studioName', 'designerName', 'bookingSlug', 'bio', 'city', 'whatsappNumber', 'instagramHandle', 'logoBase64', 'monthlyGoalCents', 'depositPercent', 'cancellationHours', 'autoConfirmOnline', 'googleCalendarSyncEnabled', 'workHoursSummary', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.studioName is string &&
+        request.resource.data.designerName is string &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time &&
+        (resource == null || (request.resource.data.userId == resource.data.userId && request.resource.data.createdAt == resource.data.createdAt));
+    }
+
+    match /users/{userId}/services/{serviceId} {
+      allow get, list, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'name', 'category', 'durationMinutes', 'priceCents', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'name', 'category', 'description', 'durationMinutes', 'priceCents', 'maintenanceDays', 'depositRequired', 'active', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.name is string &&
+        request.resource.data.category in ['APLICACAO', 'MANUTENCAO', 'LIFTING', 'REMOCAO', 'COMBO'] &&
+        request.resource.data.durationMinutes is int &&
+        request.resource.data.priceCents is int &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time &&
+        (resource == null || (request.resource.data.userId == resource.data.userId && request.resource.data.createdAt == resource.data.createdAt));
+    }
+
+    match /users/{userId}/clients/{clientId} {
+      allow get, list, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'fullName', 'anamnesisSigned', 'loyaltyStamps', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'fullName', 'phone', 'birthDate', 'eyeShape', 'mappingStyle', 'curvature', 'thickness', 'sizesPattern', 'adhesiveUsed', 'allergyNotes', 'anamnesisSigned', 'loyaltyStamps', 'lastVisitEpochMs', 'nextMaintenanceEpochMs', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.fullName is string &&
+        request.resource.data.anamnesisSigned is bool &&
+        request.resource.data.loyaltyStamps is int &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time &&
+        (resource == null || (request.resource.data.userId == resource.data.userId && request.resource.data.createdAt == resource.data.createdAt));
+    }
+
+    match /users/{userId}/appointments/{appointmentId} {
+      allow get, list, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'clientName', 'serviceName', 'dateKey', 'startTime', 'status', 'source', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'clientId', 'clientName', 'clientPhone', 'serviceId', 'serviceName', 'dateKey', 'startTime', 'durationMinutes', 'priceCents', 'depositCents', 'depositPaid', 'status', 'source', 'mappingSnapshot', 'notes', 'reminderSent', 'googleCalendarEventId', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.clientName is string &&
+        request.resource.data.serviceName is string &&
+        request.resource.data.status in ['PENDENTE', 'CONFIRMADO', 'CONCLUIDO', 'FALTOU', 'CANCELADO'] &&
+        request.resource.data.source in ['MANUAL', 'LINK_ONLINE'] &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time &&
+        (resource == null || (
+          request.resource.data.userId == resource.data.userId &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          (resource.data.status in ['PENDENTE', 'CONFIRMADO'] || request.resource.data.status == resource.data.status)
+        ));
+    }
+
+    match /users/{userId}/transactions/{transactionId} {
+      allow get, list, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'title', 'type', 'amountCents', 'dateKey', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'title', 'type', 'category', 'paymentMethod', 'amountCents', 'dateKey', 'appointmentId', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.title is string &&
+        request.resource.data.type in ['RECEITA', 'DESPESA'] &&
+        request.resource.data.amountCents is int && request.resource.data.amountCents >= 1 &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time &&
+        (resource == null || (request.resource.data.userId == resource.data.userId && request.resource.data.createdAt == resource.data.createdAt));
+    }
+
+    match /users/{userId}/supplies/{supplyId} {
+      allow get, list, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'name', 'category', 'quantity', 'minQuantity', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'name', 'brand', 'category', 'quantity', 'minQuantity', 'unitLabel', 'openedDateKey', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.name is string &&
+        request.resource.data.quantity is int &&
+        request.resource.data.minQuantity is int &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time &&
+        (resource == null || (request.resource.data.userId == resource.data.userId && request.resource.data.createdAt == resource.data.createdAt));
+    }
+
+    match /users/{userId}/mappings/{mappingId} {
+      allow get, list, delete: if request.auth != null && request.auth.uid == userId;
+      allow create, update: if request.auth != null && request.auth.uid == userId &&
+        request.resource.data.keys().hasAll(['userId', 'clientId', 'clientName', 'dateKey', 'technique', 'mappingStyle', 'curvature', 'thickness', 'sectorSizes', 'retentionRating', 'createdAt', 'updatedAt']) &&
+        request.resource.data.keys().hasOnly(['userId', 'clientId', 'clientName', 'dateKey', 'technique', 'mappingStyle', 'curvature', 'thickness', 'sectorSizes', 'spikesPattern', 'adhesiveUsed', 'retentionRating', 'notes', 'createdAt', 'updatedAt']) &&
+        request.resource.data.userId == userId &&
+        request.resource.data.clientId is string &&
+        request.resource.data.sectorSizes is string &&
+        request.resource.data.retentionRating is int && request.resource.data.retentionRating >= 1 && request.resource.data.retentionRating <= 5 &&
+        request.resource.data.createdAt is timestamp && request.resource.data.createdAt <= request.time &&
+        request.resource.data.updatedAt is timestamp && request.resource.data.updatedAt <= request.time &&
+        (resource == null || (request.resource.data.userId == resource.data.userId && request.resource.data.createdAt == resource.data.createdAt));
+    }
+  }
+}

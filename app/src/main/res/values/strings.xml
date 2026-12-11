@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">LashAgenda</string>
+    <string name="sign_in_google">Entrar com Google</string>
+    <string name="sign_out">Sair da conta</string>
+    <string name="tab_agenda">Agenda</string>
+    <string name="tab_clients">Clientes</string>
+    <string name="tab_vitrine">Vitrine</string>
+    <string name="tab_finance">Finanças</string>
+    <string name="tab_studio">Estúdio</string>
+</resources>
